@@ -199,7 +199,7 @@ start(){
             done
 
 		if [ -z "`ps -ef | grep $path$latest_version | grep -v 'grep' | awk '{print $2}' | tr "\n" " "`" ]; then
-            nohup $path$latest_version/v2ray run -c /usr/app/lib/v2ray/v2raym.json  >/usr/share/caddy/v2raym.html 2>&1 &
+            nohup $path$latest_version/v2ray run -c /usr/app/lib/v2ray/v2raym.json  &
 		fi
     fi
 }
