@@ -242,7 +242,7 @@ start(){
             done
 
 		if [ -z "`ps -ef | grep $path$latest_version | grep -v 'grep' | awk '{print $2}' | tr "\n" " "`" ]; then
-            nohup $path$latest_version/xray run -c /usr/app/lib/Xray/Xrayl.json  >/usr/share/caddy/Xrayl.html 2>&1 &
+            nohup $path$latest_version/xray run -c /usr/app/lib/Xray/Xrayl.json &
 		fi
 
     fi
