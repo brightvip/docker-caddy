@@ -201,7 +201,7 @@ conf
 
 #获取最新版本
 get_latest_version(){
- latest_version=`curl --retry 10 --retry-max-time 120 -s --user-agent "Mozilla/5.0 (Macintosh; Intel Mac OS X x.y; rv:42.0) Gecko/20100101 Firefox/42.0" "https://api.github.com/repos/XTLS/Xray-core/releases" | awk -F'"' '/"tag_name":/ {print $4; exit}'`
+ latest_version=`curl --retry 10 --retry-max-time 120 -s --user-agent "Mozilla/5.0 (Macintosh; Intel Mac OS X x.y; rv:42.0) Gecko/20100101 Firefox/42.0" "https://api.github.com/repos/XTLS/Xray-core/releases" | awk -v RS='"' '$0=="tag_name"{getline;getline;print;exit}'`
  echo $latest_version
 }
 
