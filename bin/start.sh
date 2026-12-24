@@ -125,8 +125,7 @@ export CADDY_FILE_MD5=`md5sum /etc/caddy/Caddyfile 2>/dev/null | awk '{print $1}
 
 #Other
 for file in /usr/app/bin/*; do
-    if [ `basename $file` != start.sh ];
-    then
+    if [ "$(basename "$file")" != start.sh ] && [[ " ${SKIP_SCRIPTS:-} " != *" $(basename "$file") "* ]]; then
 	   cat $file | tr -d '\r'  | bash  >/usr/share/caddy/`basename $file`.html 2>&1 &
 	   sync
     fi
